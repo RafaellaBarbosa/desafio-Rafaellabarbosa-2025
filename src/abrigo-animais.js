@@ -29,6 +29,23 @@ class AbrigoAnimais {
     return itens;
   }
 
+   getAnimaisValidos(animaisStr) {
+    if (!animaisStr) return [];
+    const itens = animaisStr.split(',').map(a => a.trim());
+
+    const set = new Set(itens);
+    if (set.size !== itens.length) {
+      throw new Error('Animal inválido');
+    }
+
+    for (let a of itens) {
+      if (!this.animais[a]) {
+        throw new Error('Animal inválido');
+      }
+    }
+    return itens;
+  }
+
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
   }
 }

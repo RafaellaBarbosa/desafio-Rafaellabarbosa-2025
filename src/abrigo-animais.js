@@ -10,7 +10,25 @@ class AbrigoAnimais {
       Loco: { tipo: 'jabuti', brinquedos: ['SKATE', 'RATO'] },
     };
   }
+
   
+    getBrinquedosValidos(brinquedosStr) {
+    if (!brinquedosStr) return [];
+    const itens = brinquedosStr.split(',').map(t => t.trim().toUpperCase());
+
+    const set = new Set(itens);
+    if (set.size !== itens.length) {
+      throw new Error('Brinquedo inválido');
+    }
+
+    for (let b of itens) {
+      if (!this.brinquedosValidos.includes(b)) {
+        throw new Error('Brinquedo inválido');
+      }
+    }
+    return itens;
+  }
+
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
   }
 }
